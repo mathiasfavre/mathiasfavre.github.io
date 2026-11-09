@@ -83,7 +83,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Esegue il fix all'avvio e se l'utente torna indietro (bfcache)
   setTimeout(enforceVideoAutoplay, 300);
-  window.addEventListener('pageshow', enforceVideoAutoplay);
+   // Esegue il fix all'avvio e intercetta il tasto "Indietro" (bfcache)
+  window.addEventListener('pageshow', (event) => {
+    enforceVideoAutoplay();
+    
+    // FIX SAFARI BFCache: Video Shift Random Bug
+    if (event.persisted) {
+      // Diamo a Safari 150ms di respiro per riprendersi dal caricamento della cache
+      setTimeout(() => {
+        const videos = document.querySelectorAll('.project-cover video');
+        videos.forEach(video => {
+          // Alteriamo temporaneamente l'object-fit per costringere il motore 
+          // a ricalcolare fisicamente i bordi del media all'interno del contenitore
+          video.style.objectFit = 'fill';
+          
+          // Leggere questa proprietà costringe il browser ad applicare la riga precedente all'istante
+          void video.offsetWidth; 
+          
+          // Lo rimettiamo a posto 
+          video.style.objectFit = 'cover';
+        });
+      }, 150); 
+    }
+  });
 
   // Risveglio magico: fa partire i video incastrati al primo tocco
   const wakeUpVideos = () => {

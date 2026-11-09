@@ -146,20 +146,32 @@
   /* FIX SAFARI BUG: Maschera video nei bordi curvi */
   -webkit-mask-image: -webkit-radial-gradient(white, black);
   -webkit-backface-visibility: hidden;
-  -webkit-transform: translateZ(0);
 }
 
 .project-cover img, .project-cover video {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center; 
   display: block;
-  /* FIX SAFARI BUG: Evita traslazioni bfcache */
-  transform: translate3d(0, 0, 0) scale(1);
-  -webkit-transform: translate3d(0, 0, 0) scale(1);
+  
+  /* LA MAGIA: Obbliga Safari a riservare memoria video (VRAM) dedicata per non perdere le coordinate */
+  will-change: transform;
+  
+  transform: scale(1);
+  -webkit-transform: scale(1);
   transition: transform var(--motion-normal) var(--ease-interaction);
 }
+
+.project-card:hover .project-cover img, 
+.project-card:hover .project-cover video {
+  transform: scale(1.03);
+  -webkit-transform: scale(1.03);
+}
+
 
 .project-card:hover .project-cover img, 
 .project-card:hover .project-cover video {
