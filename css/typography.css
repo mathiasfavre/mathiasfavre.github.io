@@ -54,16 +54,3 @@ body {
   text-transform: uppercase;
   margin: 0;
 }
-
-/* ----------------------------------------
-   SPECIFIC ELEMENTS
-   ---------------------------------------- */
-.project-credits {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: var(--type-data-size);
-  line-height: var(--type-data-lh);
-  text-transform: uppercase;
-  color: var(--color-accent); 
-  margin: 0;
-}

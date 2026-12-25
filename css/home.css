@@ -40,11 +40,6 @@
   will-change: filter, transform;
 }
 
-@keyframes breath {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.08); }
-}
-
 .circle-left {
   left: 0; 
   background-color: color-mix(in srgb, var(--color-alpine) 15%, transparent);

@@ -215,23 +215,10 @@ body {
 /* ----------------------------------------
    E. GLOBAL UI CONTROLS & FIXES
    ---------------------------------------- */
-.btn-about-project {
-  display: inline-flex;
-  align-items: center; justify-content: center;
-  background-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
-  color: var(--color-text);
-  border: none;
-  padding: calc(var(--grid-baseline) * 2) calc(var(--grid-baseline) * 4);
-  font-family: var(--font-mono);
-  font-size: var(--type-data-size);
-  line-height: var(--type-data-lh);
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
-}
-
-@media (hover: hover) {
-  .btn-about-project:hover { background-color: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+/* Respiro dei cerchi (Home, Work, About) */
+@keyframes breath {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
 }
 
 /* FIX SAFARI LOW POWER MODE */

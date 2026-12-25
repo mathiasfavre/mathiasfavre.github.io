@@ -227,11 +227,17 @@
   .work-titles-wrapper { grid-template-columns: repeat(var(--grid-columns), 1fr); }
   
   .work-title-left { grid-column: 1 / 3; text-align: left; }
-  .work-title-right { grid-column: 3 / 5; text-align: right; }
+  /* justify-self: le parole più larghe della colonna restano allineate al margine destro */
+  .work-title-right { grid-column: 3 / 5; text-align: right; justify-self: end; }
 
   .work-about { margin-top: calc(var(--grid-baseline) * 12); }
   .work-about-text { grid-column: 1 / 3; }
   .work-projects-count { grid-column: 3 / 5; text-align: left; margin-bottom: 0; }
 
   .project-card { grid-column: 1 / -1; }
+}
+
+/* Telefoni molto stretti: i due titoli affiancati non ci starebbero */
+@media (max-width: 345px) {
+  .work-hero .type-display { font-size: 1.5rem; line-height: 2rem; }
 }

@@ -2,6 +2,9 @@
   {
     "id":"001",
     "filename":"tonica00.webp",
+    "width":4949,
+    "height":3712,
+    "variants":[800, 1400, 2000, 2800],
     "type":0,
     "order":1,
     "alt":"tonica specimen"
@@ -9,6 +12,9 @@
   {
     "id":"001",
     "filename":"tonica01.webp",
+    "width":4724,
+    "height":3543,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":2,
     "alt":"abc"
@@ -16,6 +22,9 @@
   {
     "id":"001",
     "filename":"tonica02.webp",
+    "width":4781,
+    "height":3586,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":3,
     "alt":"tonica cover"
@@ -23,6 +32,9 @@
   {
     "id":"001",
     "filename":"tonica03.webp",
+    "width":4844,
+    "height":3632,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":4,
     "alt":"tonica specimen"
@@ -30,6 +42,9 @@
   {
     "id":"001",
     "filename":"tonica04.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":5,
     "alt":"detail"
@@ -37,6 +52,9 @@
   {
     "id":"001",
     "filename":"tonica05.webp",
+    "width":4801,
+    "height":3601,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":6,
     "alt":"tonica specimen"
@@ -44,6 +62,9 @@
   {
     "id":"001",
     "filename":"tonica06.webp",
+    "width":4856,
+    "height":3642,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":7,
     "alt":"tonica specimen blue"
@@ -51,6 +72,9 @@
   {
     "id":"001",
     "filename":"tonica07.webp",
+    "width":4724,
+    "height":3543,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":8,
     "alt":"tonica and letter"
@@ -58,6 +82,9 @@
   {
     "id":"001",
     "filename":"tonica08.webp",
+    "width":4949,
+    "height":3712,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":9,
     "alt":"tonica specimen"
@@ -65,6 +92,9 @@
   {
     "id":"001",
     "filename":"tonica10.webp",
+    "width":4703,
+    "height":3528,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":10,
     "alt":"tonica specimen detail"
@@ -72,6 +102,8 @@
   {
     "id":"001",
     "filename":"tonica11.webm",
+    "width":2800,
+    "height":2100,
     "type":1,
     "order":11,
     "alt":"tonica slideshow"
@@ -79,6 +111,9 @@
   {
     "id":"001",
     "filename":"tonica12.svg",
+    "width":3000,
+    "height":2340,
+    "variants":[2000, 2800, 4200],
     "type":1,
     "order":12,
     "alt":"alphabet"
@@ -86,6 +121,9 @@
   {
     "id":"002",
     "filename":"nook00.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":0,
     "order":1,
     "alt":"nook box"
@@ -93,6 +131,8 @@
   {
     "id":"002",
     "filename":"nook01.svg",
+    "width":2640,
+    "height":1980,
     "type":1,
     "order":2,
     "alt":"nook logo"
@@ -100,6 +140,9 @@
   {
     "id":"002",
     "filename":"nook02.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":3,
     "alt":"poster scenario"
@@ -107,6 +150,9 @@
   {
     "id":"002",
     "filename":"nook03.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":4,
     "alt":"nook camp"
@@ -114,6 +160,9 @@
   {
     "id":"002",
     "filename":"nook04.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":5,
     "alt":"nook letter"
@@ -121,6 +170,9 @@
   {
     "id":"002",
     "filename":"nook05.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":6,
     "alt":"user persona"
@@ -128,6 +180,9 @@
   {
     "id":"002",
     "filename":"nook06.webp",
+    "width":3520,
+    "height":1980,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":7,
     "alt":"nook app"
@@ -135,6 +190,9 @@
   {
     "id":"002",
     "filename":"nook07.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":8,
     "alt":"nook rewards"
@@ -142,6 +200,9 @@
   {
     "id":"002",
     "filename":"nook08.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":9,
     "alt":"nook store"
@@ -149,6 +210,9 @@
   {
     "id":"002",
     "filename":"nook09.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":10,
     "alt":"future scenarios"
@@ -156,6 +220,9 @@
   {
     "id":"002",
     "filename":"nook10.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":11,
     "alt":"catalogue"
@@ -163,6 +230,9 @@
   {
     "id":"002",
     "filename":"nook11.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":12,
     "alt":"nook memories"
@@ -170,6 +240,9 @@
   {
     "id":"002",
     "filename":"nook12.webp",
+    "width":2400,
+    "height":1792,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":13,
     "alt":"room"
@@ -177,6 +250,8 @@
   {
     "id":"002",
     "filename":"nook13.webm",
+    "width":1920,
+    "height":1080,
     "type":1,
     "order":14,
     "alt":"nook trailer"
@@ -184,6 +259,9 @@
   {
     "id":"003",
     "filename":"wm00.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":0,
     "order":1,
     "alt":"paris metro"
@@ -191,6 +269,8 @@
   {
     "id":"003",
     "filename":"wm01.webm",
+    "width":820,
+    "height":614,
     "type":2,
     "order":2,
     "alt":"detail"
@@ -198,6 +278,8 @@
   {
     "id":"003",
     "filename":"wm02.webm",
+    "width":2794,
+    "height":2096,
     "type":2,
     "order":3,
     "alt":"launch"
@@ -205,6 +287,9 @@
   {
     "id":"003",
     "filename":"wm03.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":4,
     "alt":"treemap"
@@ -212,6 +297,9 @@
   {
     "id":"003",
     "filename":"wm04.webp",
+    "width":1354,
+    "height":1016,
+    "variants":[800],
     "type":2,
     "order":5,
     "alt":"treemap detail"
@@ -219,6 +307,9 @@
   {
     "id":"003",
     "filename":"wm06.webp",
+    "width":3520,
+    "height":1980,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":6,
     "alt":"iphone"
@@ -226,6 +317,9 @@
   {
     "id":"003",
     "filename":"wm07.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":7,
     "alt":"iphone detail"
@@ -233,6 +327,9 @@
   {
     "id":"003",
     "filename":"wm08.webp",
+    "width":1322,
+    "height":992,
+    "variants":[800],
     "type":2,
     "order":8,
     "alt":"map detail"
@@ -240,6 +337,8 @@
   {
     "id":"003",
     "filename":"wm09.webm",
+    "width":2800,
+    "height":2100,
     "type":1,
     "order":9,
     "alt":"iphone launch"
@@ -247,6 +346,8 @@
   {
     "id":"003",
     "filename":"wm10.webm",
+    "width":1544,
+    "height":1158,
     "type":1,
     "order":10,
     "alt":"construction"
@@ -254,6 +355,9 @@
   {
     "id":"003",
     "filename":"wm11.webp",
+    "width":1345,
+    "height":1009,
+    "variants":[800],
     "type":2,
     "order":11,
     "alt":"map detail 2"
@@ -261,6 +365,9 @@
   {
     "id":"003",
     "filename":"wm12.webp",
+    "width":1341,
+    "height":1006,
+    "variants":[800],
     "type":2,
     "order":12,
     "alt":"central line"
@@ -268,6 +375,9 @@
   {
     "id":"004",
     "filename":"biomi00.webp",
+    "width":4500,
+    "height":3375,
+    "variants":[800, 1400, 2000, 2800],
     "type":0,
     "order":1,
     "alt":"mazzo"
@@ -275,6 +385,9 @@
   {
     "id":"004",
     "filename":"biomi01.webp",
+    "width":3767,
+    "height":2825,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":2,
     "alt":"parco nord"
@@ -282,6 +395,9 @@
   {
     "id":"004",
     "filename":"biomi02.webp",
+    "width":4724,
+    "height":3543,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":3,
     "alt":"sempione"
@@ -289,6 +405,9 @@
   {
     "id":"004",
     "filename":"biomi03.webp",
+    "width":4095,
+    "height":3071,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":4,
     "alt":"assi"
@@ -296,6 +415,9 @@
   {
     "id":"004",
     "filename":"biomi06.webp",
+    "width":3465,
+    "height":2600,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":5,
     "alt":"bam"
@@ -303,6 +425,9 @@
   {
     "id":"004",
     "filename":"biomi04.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":6,
     "alt":"foto satellitare"
@@ -310,6 +435,8 @@
   {
     "id":"004",
     "filename":"biomi07.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":7,
     "alt":"pattern"
@@ -317,6 +444,9 @@
   {
     "id":"004",
     "filename":"biomi09.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":8,
     "alt":"biomi logo"
@@ -324,6 +454,9 @@
   {
     "id":"004",
     "filename":"biomi10.webp",
+    "width":4320,
+    "height":3240,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":9,
     "alt":"packaging 1"
@@ -331,6 +464,9 @@
   {
     "id":"004",
     "filename":"biomi11.webp",
+    "width":4810,
+    "height":2706,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":10,
     "alt":"packaging 2"
@@ -338,6 +474,9 @@
   {
     "id":"004",
     "filename":"biomi12.webp",
+    "width":5759,
+    "height":3240,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":11,
     "alt":"carte complete"
@@ -345,6 +484,8 @@
   {
     "id":"005",
     "filename":"bcs00.webm",
+    "width":1920,
+    "height":1080,
     "type":0,
     "order":1,
     "alt":"logo animation"
@@ -352,6 +493,8 @@
   {
     "id":"005",
     "filename":"bcs01.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":2,
     "alt":"marchio"
@@ -359,6 +502,8 @@
   {
     "id":"005",
     "filename":"bcs02.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":3,
     "alt":"logotipo"
@@ -366,6 +511,8 @@
   {
     "id":"005",
     "filename":"bcs03.webm",
+    "width":3520,
+    "height":1980,
     "type":1,
     "order":4,
     "alt":"griglia"
@@ -373,6 +520,9 @@
   {
     "id":"005",
     "filename":"bcs04.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":5,
     "alt":"busta"
@@ -380,6 +530,9 @@
   {
     "id":"005",
     "filename":"bcs06.webp",
+    "width":3308,
+    "height":2481,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":6,
     "alt":"lettera"
@@ -387,6 +540,9 @@
   {
     "id":"005",
     "filename":"bcs07.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":1,
     "order":7,
     "alt":"invito"
@@ -394,6 +550,9 @@
   {
     "id":"005",
     "filename":"bcs08.webp",
+    "width":3306,
+    "height":2479,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":8,
     "alt":"villa zari"
@@ -401,6 +560,9 @@
   {
     "id":"005",
     "filename":"bcs09.webp",
+    "width":3306,
+    "height":2479,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":9,
     "alt":"stendardo"
@@ -408,6 +570,9 @@
   {
     "id":"005",
     "filename":"bcs10.webp",
+    "width":3520,
+    "height":1980,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":10,
     "alt":"mappa"
@@ -415,6 +580,9 @@
   {
     "id":"005",
     "filename":"bcs12.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":1,
     "order":11,
     "alt":"indizi"
@@ -422,6 +590,9 @@
   {
     "id":"005",
     "filename":"bcs13.webp",
+    "width":3306,
+    "height":2479,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":12,
     "alt":"poster"
@@ -429,6 +600,9 @@
   {
     "id":"005",
     "filename":"bcs14.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":13,
     "alt":"stickers"
@@ -436,6 +610,8 @@
   {
     "id":"005",
     "filename":"bcs17.webm",
+    "width":2640,
+    "height":1980,
     "type":1,
     "order":14,
     "alt":"sito"
@@ -443,6 +619,9 @@
   {
     "id":"005",
     "filename":"bcs18.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":15,
     "alt":"newsletter"
@@ -450,6 +629,9 @@
   {
     "id":"005",
     "filename":"bcs19.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":16,
     "alt":"instagram"
@@ -457,6 +639,8 @@
   {
     "id":"005",
     "filename":"bcs20.webm",
+    "width":1920,
+    "height":1080,
     "type":1,
     "order":17,
     "alt":"bcs trailer"
@@ -464,6 +648,8 @@
   {
     "id":"005",
     "filename":"bcs21.webm",
+    "width":2700,
+    "height":1800,
     "type":1,
     "order":18,
     "alt":"bcs brand manual"
@@ -471,6 +657,9 @@
   {
     "id":"006",
     "filename":"ber00.webp",
+    "width":4949,
+    "height":3712,
+    "variants":[800, 1400, 2000, 2800],
     "type":0,
     "order":1,
     "alt":"bergamo"
@@ -478,6 +667,8 @@
   {
     "id":"006",
     "filename":"ber01.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":2,
     "alt":"descrizione"
@@ -485,6 +676,9 @@
   {
     "id":"006",
     "filename":"ber02.webp",
+    "width":4838,
+    "height":3628,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":3,
     "alt":"foto decorativa"
@@ -492,6 +686,9 @@
   {
     "id":"006",
     "filename":"ber03.webp",
+    "width":4900,
+    "height":3675,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":4,
     "alt":"foto decorativa"
@@ -499,6 +696,8 @@
   {
     "id":"006",
     "filename":"ber04.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":5,
     "alt":"esempio parola"
@@ -506,6 +705,9 @@
   {
     "id":"006",
     "filename":"ber05.webp",
+    "width":4898,
+    "height":3673,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":6,
     "alt":"esempi grandezze"
@@ -513,6 +715,9 @@
   {
     "id":"006",
     "filename":"ber06.webp",
+    "width":4949,
+    "height":3712,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":7,
     "alt":"esempio maiuscolo"
@@ -520,6 +725,9 @@
   {
     "id":"006",
     "filename":"ber07.webp",
+    "width":4949,
+    "height":3712,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":8,
     "alt":"foto decorativa"
@@ -527,6 +735,9 @@
   {
     "id":"006",
     "filename":"ber09.webp",
+    "width":4904,
+    "height":3678,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":9,
     "alt":"esempio frase"
@@ -534,6 +745,9 @@
   {
     "id":"006",
     "filename":"ber10.webp",
+    "width":1783,
+    "height":1338,
+    "variants":[800, 1400],
     "type":2,
     "order":10,
     "alt":"disegno tecnico"
@@ -541,6 +755,8 @@
   {
     "id":"006",
     "filename":"ber11.svg",
+    "width":5000,
+    "height":3900,
     "type":1,
     "order":11,
     "alt":"alfabeto"
@@ -548,6 +764,8 @@
   {
     "id":"006",
     "filename":"ber12.webm",
+    "width":2800,
+    "height":2100,
     "type":1,
     "order":12,
     "alt":"slideshow bergamo"
@@ -555,6 +773,9 @@
   {
     "id":"007",
     "filename":"nutrizione00.webp",
+    "width":4000,
+    "height":3000,
+    "variants":[800, 1400, 2000, 2800],
     "type":0,
     "order":1,
     "alt":"biglietto da visita"
@@ -562,6 +783,8 @@
   {
     "id":"007",
     "filename":"nutrizione01.webm",
+    "width":2080,
+    "height":1560,
     "type":2,
     "order":2,
     "alt":"griglia"
@@ -569,6 +792,8 @@
   {
     "id":"007",
     "filename":"nutrizione02.svg",
+    "width":3520,
+    "height":1980,
     "type":2,
     "order":3,
     "alt":"logotipo griglia"
@@ -576,6 +801,8 @@
   {
     "id":"007",
     "filename":"nutrizione03.svg",
+    "width":3520,
+    "height":1980,
     "type":1,
     "order":4,
     "alt":"marchio"
@@ -583,6 +810,8 @@
   {
     "id":"007",
     "filename":"nutrizione04.svg",
+    "width":3520,
+    "height":1980,
     "type":1,
     "order":5,
     "alt":"logotipo"
@@ -590,6 +819,9 @@
   {
     "id":"008",
     "filename":"ls00.webp",
+    "width":4713,
+    "height":3535,
+    "variants":[800, 1400, 2000, 2800],
     "type":0,
     "order":1,
     "alt":"copertina"
@@ -597,6 +829,9 @@
   {
     "id":"008",
     "filename":"ls01.webp",
+    "width":4817,
+    "height":3613,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":2,
     "alt":"rubrica"
@@ -604,6 +839,9 @@
   {
     "id":"008",
     "filename":"ls03.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":4,
     "alt":"foto decorativa"
@@ -611,6 +849,9 @@
   {
     "id":"008",
     "filename":"ls04.webp",
+    "width":4949,
+    "height":3712,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":5,
     "alt":"licalbe"
@@ -618,6 +859,9 @@
   {
     "id":"008",
     "filename":"ls05.webp",
+    "width":4949,
+    "height":3712,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":6,
     "alt":"fotografia e disegno"
@@ -625,6 +869,9 @@
   {
     "id":"008",
     "filename":"ls06.webp",
+    "width":4876,
+    "height":3657,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":7,
     "alt":"albe e lica"
@@ -632,6 +879,9 @@
   {
     "id":"008",
     "filename":"ls07.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":1,
     "order":8,
     "alt":"foto decorativa"
@@ -639,6 +889,9 @@
   {
     "id":"008",
     "filename":"ls08.webp",
+    "width":4882,
+    "height":3662,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":9,
     "alt":"pagina di magazine"
@@ -646,6 +899,9 @@
   {
     "id":"008",
     "filename":"ls09.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":10,
     "alt":"foto decorativa"
@@ -653,6 +909,9 @@
   {
     "id":"008",
     "filename":"ls10.webp",
+    "width":4785,
+    "height":3589,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":11,
     "alt":"primi lavori fino al viaggio in messico"
@@ -660,6 +919,9 @@
   {
     "id":"008",
     "filename":"ls11.webp",
+    "width":4906,
+    "height":3679,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":12,
     "alt":"fine rubrica"
@@ -667,6 +929,9 @@
   {
     "id":"008",
     "filename":"ls12.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":13,
     "alt":"foto decorativa"
@@ -674,6 +939,9 @@
   {
     "id":"008",
     "filename":"ls13.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":1,
     "order":14,
     "alt":"pagina indesign"
@@ -681,6 +949,9 @@
   {
     "id":"008",
     "filename":"ls14.webp",
+    "width":3888,
+    "height":2916,
+    "variants":[800, 1400, 2000, 2800],
     "type":1,
     "order":15,
     "alt":"dettaglio capitolo coop"
@@ -688,6 +959,9 @@
   {
     "id":"008",
     "filename":"ls15.webp",
+    "width":5217,
+    "height":3912,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":16,
     "alt":"sedicesimo"
@@ -695,6 +969,9 @@
   {
     "id":"008",
     "filename":"ls16.webp",
+    "width":4704,
+    "height":3528,
+    "variants":[800, 1400, 2000, 2800],
     "type":2,
     "order":17,
     "alt":"rivista aperta"
@@ -702,6 +979,8 @@
   {
     "id":"008",
     "filename":"ls17.webm",
+    "width":1614,
+    "height":1076,
     "type":1,
     "order":18,
     "alt":"slideshow"
@@ -709,6 +988,9 @@
   {
     "id":"009",
     "filename":"sf00.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":0,
     "order":1,
     "alt":"dashboard"
@@ -716,6 +998,8 @@
   {
     "id":"009",
     "filename":"sf01.svg",
+    "width":2640,
+    "height":1980,
     "type":1,
     "order":2,
     "alt":"logo"
@@ -723,6 +1007,8 @@
   {
     "id":"009",
     "filename":"sf02.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":3,
     "alt":"mindmap"
@@ -730,6 +1016,9 @@
   {
     "id":"009",
     "filename":"sf03.webp",
+    "width":2640,
+    "height":1980,
+    "variants":[800, 1400, 2000],
     "type":2,
     "order":4,
     "alt":"mindmap 2"
@@ -737,6 +1026,8 @@
   {
     "id":"009",
     "filename":"sf04.svg",
+    "width":2640,
+    "height":1980,
     "type":1,
     "order":5,
     "alt":"calendar"
@@ -744,6 +1035,8 @@
   {
     "id":"009",
     "filename":"sf05.svg",
+    "width":2640,
+    "height":1980,
     "type":1,
     "order":6,
     "alt":"pomodoro timer"
@@ -751,6 +1044,8 @@
   {
     "id":"009",
     "filename":"sf06.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":7,
     "alt":"questions"
@@ -758,6 +1053,8 @@
   {
     "id":"009",
     "filename":"sf07.svg",
+    "width":2640,
+    "height":1980,
     "type":2,
     "order":8,
     "alt":"focus sounds"

@@ -24,22 +24,67 @@ document.addEventListener('DOMContentLoaded', () => {
       header.classList.remove('is-hidden');
     }
     lastScrollY = window.scrollY;
-  });
+  }, { passive: true });
 
   // --- HAMBURGER MENU ---
   if (menuToggle) {
     menuToggle.addEventListener('click', () => {
-      body.classList.toggle('menu-open');
+      const isOpen = body.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
   }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && body.classList.contains('menu-open')) {
       body.classList.remove('menu-open');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
     }
   });
 
-    // --- FIX SAFARI DEFINITIVO: GESTIONE INTELLIGENTE DELLE RISORSE ---
+  // --- IMMAGINI: VERSIONI RIDOTTE + LAZY-LOADING ---
+  // "variants" (nei file JSON) elenca le larghezze disponibili: foto.webp -> foto-800.webp, foto-1400.webp...
+  // Il browser sceglie da solo la più adatta allo schermo. Senza "variants" si usa il file originale.
+  const buildImgTag = ({ path, alt, width, height, variants, sizes, eager }) => {
+    let attrs = `src="${path}" alt="${alt}"`;
+    if (variants && variants.length > 0) {
+      const base = path.replace(/\.[^.]+$/, '');
+      const candidates = variants.map(w => `${base}-${w}.webp ${w}w`);
+      // L'originale resta disponibile per gli schermi molto grandi (tranne gli SVG)
+      if (width && !path.endsWith('.svg')) candidates.push(`${path} ${width}w`);
+      // sizes e srcset vanno prima di src, così il browser non scarica l'originale
+      attrs = `sizes="${sizes}" srcset="${candidates.join(', ')}" ${attrs}`;
+    }
+    // width e height riservano lo spazio prima del caricamento: la pagina non "salta"
+    if (width && height) attrs = `width="${width}" height="${height}" ${attrs}`;
+    const priority = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `<img ${priority} decoding="async" ${attrs}>`;
+  };
+
+  // Larghezza occupata in pagina x 1.33: il margine garantisce di non ricevere mai un'immagine sgranata
+  const IMG_SIZES = {
+    hero:  '(min-width: 769px) calc(111vw - 82px), calc(133vw - 53px)',
+    full:  '(min-width: 769px) calc(133vw - 96px), calc(133vw - 53px)',
+    half:  '(min-width: 769px) calc(66.5vw - 56px), calc(133vw - 53px)',
+    cover: '(min-width: 1025px) calc(44.5vw - 42px), (min-width: 769px) calc(66.5vw - 56px), calc(133vw - 53px)'
+  };
+
+  // --- VIDEO: LAZY-LOADING ---
+  // I video hanno "data-src" al posto di "src": il download parte solo a una schermata di distanza
+  const loadVideo = (video) => {
+    if (!video.dataset.src) return;
+    video.src = video.dataset.src;
+    video.removeAttribute('data-src');
+  };
+
+  const lazyVideoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      loadVideo(entry.target);
+      lazyVideoObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '100% 0px' });
+
+  // --- FIX SAFARI DEFINITIVO: GESTIONE INTELLIGENTE DELLE RISORSE ---
   const enforceVideoAutoplay = () => {
     const videos = document.querySelectorAll('video');
     
@@ -47,7 +92,12 @@ document.addEventListener('DOMContentLoaded', () => {
       entries.forEach(entry => {
         const video = entry.target;
         if (entry.isIntersecting) {
-          video.play().catch(() => { video.classList.add('low-power-blocked'); });
+          loadVideo(video);
+          if (video.dataset.userPaused) return; // In pausa per scelta di chi guarda
+          video.play().catch((err) => {
+            // AbortError = play interrotto dallo scroll veloce, non un blocco del browser
+            if (err.name !== 'AbortError') video.classList.add('low-power-blocked');
+          });
         } else {
           video.pause(); 
         }
@@ -69,12 +119,21 @@ document.addEventListener('DOMContentLoaded', () => {
         video.removeAttribute('controls');
       }
 
+      // Pausa premuta dai controlli: il video resta fermo finché non si preme play
+      video.addEventListener('pause', () => {
+        const rect = video.getBoundingClientRect();
+        const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+        if (video.hasAttribute('controls') && inViewport && !document.hidden) video.dataset.userPaused = 'true';
+      });
+      video.addEventListener('play', () => { delete video.dataset.userPaused; });
+
+      if (video.dataset.src) lazyVideoObserver.observe(video);
       videoObserver.observe(video);
       setInterval(() => {
         const rect = video.getBoundingClientRect();
         const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
         
-        if (inViewport && video.paused && !video.classList.contains('low-power-blocked')) {
+        if (inViewport && video.paused && !video.dataset.userPaused && !video.classList.contains('low-power-blocked')) {
            video.play().catch(() => {});
         }
       }, 2000);
@@ -189,8 +248,14 @@ document.addEventListener('DOMContentLoaded', () => {
         projects.forEach(project => {
           const isVideo = project.cover.match(/\.(webm|mp4)$/i);
           const mediaTag = isVideo 
-            ? `<video src="assets/images/covers/${project.cover}" autoplay loop muted playsinline></video>` 
-            : `<img src="assets/images/covers/${project.cover}" alt="${project.name}">`;
+            ? `<video data-src="assets/images/covers/${project.cover}" autoplay loop muted playsinline></video>` 
+            : buildImgTag({
+                path: `assets/images/covers/${project.cover}`,
+                alt: project.name,
+                width: 2000, height: 1500, // Tutte le cover sono in 4:3
+                variants: project.cover_variants,
+                sizes: IMG_SIZES.cover
+              });
 
           const cardHtml = `
             <a href="project.html?id=${project.id}" class="project-card">
@@ -225,10 +290,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const projectId = urlParams.get('id');
 
+  // Link senza progetto: si torna alla galleria invece di mostrare i testi segnaposto
+  if (document.body.classList.contains('page-project') && !projectId) {
+    window.location.replace('work.html');
+  }
+
   if (document.body.classList.contains('page-project') && projectId) {
     
     // --- Helper Generatore Media ---
-    const getMediaTag = (img, pId) => {
+    const getMediaTag = (img, pId, sizes, isHero = false) => {
       const folderMap = {
         '001': 'tonica', '002': 'nook', '003': 'worldmetro', '004': 'biomi', '005': 'bcs',
         '006': 'bergamo', '007': 'nutrizione', '008': 'licalbe', '009': 'studyflow'
@@ -241,13 +311,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const isSpecialVideo = img.filename.match(/(bcs20|bcs21|ls17|nook13|tonica11|ber12)\.(webm|mp4)$/i);
 
       if (isVideo) {
+        // L'hero è subito visibile: si carica normalmente. Gli altri video aspettano lo scroll
+        const srcAttr = isHero ? 'src' : 'data-src';
+        const sizeAttr = img.width && img.height ? `width="${img.width}" height="${img.height}" ` : '';
         if (isSpecialVideo) {
-          return `<video src="${path}" autoplay loop muted playsinline onmouseenter="this.setAttribute('controls', 'true')" onmouseleave="this.removeAttribute('controls')"></video>`;
+          return `<video ${sizeAttr}${srcAttr}="${path}" autoplay loop muted playsinline onmouseenter="this.setAttribute('controls', 'true')" onmouseleave="this.removeAttribute('controls')"></video>`;
         } else {
-          return `<video src="${path}" autoplay loop muted playsinline></video>`;
+          return `<video ${sizeAttr}${srcAttr}="${path}" autoplay loop muted playsinline></video>`;
         }
       } else {
-        return `<img src="${path}" alt="${img.alt}">`;
+        return buildImgTag({ path, alt: img.alt, width: img.width, height: img.height, variants: img.variants, sizes, eager: isHero });
       }
     };
 
@@ -261,7 +334,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const projectCredits = credits.find(c => c.id === projectId);
       const projectImages = images.filter(i => i.id === projectId).sort((a, b) => a.order - b.order);
 
-      if (!project) return;
+      if (!project) {
+        window.location.replace('work.html');
+        return;
+      }
 
       // Theme & Header Info
       document.body.setAttribute('data-project', project.id);
@@ -273,15 +349,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Hero Image
       const heroImg = projectImages.find(i => i.type === 0 || i.type === '00');
-      if (heroImg) document.getElementById('proj-hero').innerHTML = getMediaTag(heroImg, projectId);
+      if (heroImg) document.getElementById('proj-hero').innerHTML = getMediaTag(heroImg, projectId, IMG_SIZES.hero, true);
 
       // Gallery Images
       const galleryImages = projectImages.filter(i => i.type !== 0 && i.type !== '00');
       const galleryContainer = document.getElementById('proj-gallery');
-      galleryImages.forEach(img => {
-        const itemClass = img.type == 1 || img.type == '01' ? 'img-01' : 'img-02';
-        galleryContainer.innerHTML += `<div class="gallery-item ${itemClass}">${getMediaTag(img, projectId)}</div>`;
-      });
+      // Un solo innerHTML: con "+=" nel ciclo ogni giro ricreava (e riscaricava) i media già inseriti
+      galleryContainer.innerHTML = galleryImages.map(img => {
+        const isFull = img.type == 1 || img.type == '01';
+        const sizes = isFull ? IMG_SIZES.full : IMG_SIZES.half;
+        return `<div class="gallery-item ${isFull ? 'img-01' : 'img-02'}">${getMediaTag(img, projectId, sizes)}</div>`;
+      }).join('');
 
       // Description & Credits
       document.getElementById('proj-desc-text').innerHTML = project.description;
@@ -329,6 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
           galleryWrapper.style.opacity = '0'; 
           setTimeout(() => {
             body.classList.toggle('desc-open'); 
+            resetStickyPanel();
             void galleryWrapper.offsetWidth; 
             galleryWrapper.style.opacity = '1'; 
             isToggling = false; 
@@ -372,22 +451,33 @@ document.addEventListener('DOMContentLoaded', () => {
               aboutBtn.classList.remove('is-visible');
             }
           });
-        }, { threshold: 0 }); // 0 significa che scatta appena esce del tutto dallo schermo
+        }, {
+          threshold: 0, // Scatta appena esce del tutto dallo schermo
+          // L'area si estende verso il basso: scatta anche saltando di colpo oltre l'intestazione
+          rootMargin: '0px 0px 1000000px 0px'
+        });
         
         btnObserver.observe(infoWrapper);
       }
 
       // --- Sticky Panel Math (Desktop Only) ---
       const descPanel = document.querySelector('.proj-desc-panel');
-      let lastScrollY_sticky = window.scrollY;
+      let lastScrollY_sticky = null; // null = il prossimo scroll fa da punto di partenza
       let stickyTop = 24 * 4; // 96px
+
+      // A ogni apertura il pannello riparte dall'inizio del testo
+      const resetStickyPanel = () => {
+        lastScrollY_sticky = null;
+        stickyTop = 24 * 4;
+        if (descPanel) descPanel.style.top = '';
+      };
       
       window.addEventListener('scroll', () => {
         if (!body.classList.contains('desc-open') || window.innerWidth <= 768) return;
         if (!descPanel) return;
         
         const scrollY = window.scrollY;
-        const delta = scrollY - lastScrollY_sticky;
+        const delta = lastScrollY_sticky === null ? 0 : scrollY - lastScrollY_sticky;
         lastScrollY_sticky = scrollY;
         
         const panelHeight = descPanel.offsetHeight;
@@ -407,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           descPanel.style.top = `${headerOffset}px`;
         }
-      });
+      }, { passive: true });
 
       // --- FONT TESTER (Tonica & Bergamo) ---
       if (projectId === '001' || projectId === '006') {
@@ -432,12 +522,12 @@ document.addEventListener('DOMContentLoaded', () => {
           <section class="grid-container font-tester-section">
             <div class="font-tester-wrapper">
               <div class="font-tester-controls">
-                ${isTonica ? `<select id="ft-weight" class="ft-select">${weightOptions}</select>` : `<div class="ft-static-weight">Regular</div>`}
-                <div class="ft-control"><label>Size</label><input type="range" id="ft-size" min="20" max="200" value="${defaultSize}"><span id="ft-size-val">${defaultSize}</span></div>
-                <div class="ft-control"><label>Leading</label><input type="range" id="ft-leading" min="0" max="30" value="10"><span id="ft-leading-val">10</span></div>
-                <div class="ft-control"><label>Spacing</label><input type="range" id="ft-spacing" min="-10" max="20" value="0"><span id="ft-spacing-val">0</span></div>
+                ${isTonica ? `<select id="ft-weight" class="ft-select" aria-label="Weight">${weightOptions}</select>` : `<div class="ft-static-weight">Regular</div>`}
+                <div class="ft-control"><label for="ft-size">Size</label><input type="range" id="ft-size" min="20" max="200" value="${defaultSize}"><span id="ft-size-val">${defaultSize}</span></div>
+                <div class="ft-control"><label for="ft-leading">Leading</label><input type="range" id="ft-leading" min="0" max="30" value="10"><span id="ft-leading-val">10</span></div>
+                <div class="ft-control"><label for="ft-spacing">Spacing</label><input type="range" id="ft-spacing" min="-10" max="20" value="0"><span id="ft-spacing-val">0</span></div>
               </div>
-              <textarea id="ft-textarea" class="ft-textarea" maxlength="100" spellcheck="false">The quick brown fox jumps over the lazy dog.</textarea>
+              <textarea id="ft-textarea" class="ft-textarea" aria-label="Type tester" maxlength="100" spellcheck="false">The quick brown fox jumps over the lazy dog.</textarea>
             </div>
           </section>`;
 
@@ -492,6 +582,6 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(instantResize, 500);
         }
       }
-    });
+    }).catch(err => console.error('Errore nel caricamento del progetto:', err));
   }
 });

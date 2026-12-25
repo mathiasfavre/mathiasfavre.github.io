@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathias Favre – About</title>
 
-    <link rel="icon" type="image/svg" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/tokens.css">
@@ -29,7 +29,7 @@
                 <li><a href="https://www.linkedin.com/in/mathias-favre-a011a6326" target="_blank" rel="noopener noreferrer">IN</a></li>
             </ul>
 
-            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+            <button type="button" class="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
                 <span class="menu-circle menu-circle-left"></span>
                 <span class="menu-circle menu-circle-right"></span>
             </button>
@@ -83,7 +83,10 @@
             
             <!-- Immagine Video (Col 1-4 Desktop / Col 2-4 Mobile - shifted below) -->
             <div class="about-image-wrapper">
-                <img src="assets/images/about/about.webp" alt="About Mathias Favre">
+                <img src="assets/images/about/about.webp"
+                     srcset="assets/images/about/about-800.webp 800w, assets/images/about/about-1400.webp 1400w, assets/images/about/about.webp 1728w"
+                     sizes="(min-width: 769px) calc(44.5vw - 42px), 100vw"
+                     width="1728" height="2064" loading="lazy" decoding="async" alt="About Mathias Favre">
             </div>
             
             <!-- Etichette (Col 5-8 Desktop / Col 1 Mobile - shifted aside) -->
@@ -108,6 +111,7 @@
                     <a href="mailto:fratellifavre@gmail.com">Mail</a>
                     <a href="assets/images/CVMathiasFavre.pdf" target="_blank" type="application/pdf">Curriculum Vitae</a>
                 </div>
+            </div>
         </section>
 
     </main>

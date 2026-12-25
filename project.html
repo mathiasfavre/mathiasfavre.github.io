@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathias Favre – Project</title>
 
-    <link rel="icon" type="image/svg" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/tokens.css">
@@ -13,6 +13,10 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/project.css">
+
+    <link rel="preload" href="data/projects.json" as="fetch" crossorigin>
+    <link rel="preload" href="data/projects_credits.json" as="fetch" crossorigin>
+    <link rel="preload" href="data/projects_images.json" as="fetch" crossorigin>
 </head>
 <body class="page-project" data-project="default">
     
@@ -29,7 +33,7 @@
                 <li><a href="https://www.linkedin.com/in/mathias-favre-a011a6326" target="_blank" rel="noopener noreferrer">IN</a></li>
             </ul>
 
-            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+            <button type="button" class="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
                 <span class="menu-circle menu-circle-left"></span>
                 <span class="menu-circle menu-circle-right"></span>
             </button>
@@ -97,7 +101,7 @@
     </main>    
         
     <!-- BUTTON FIXED -->
-    <button id="btn-about-project" class="btn-about-fixed">
+    <button type="button" id="btn-about-project" class="btn-about-fixed">
         <span class="btn-icon"><span>+</span></span>
         ABOUT THE PROJECT
     </button>
