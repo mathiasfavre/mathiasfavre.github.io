@@ -1,0 +1,88 @@
+/* ========================================
+   PRIVACY PAGE SPECIFIC STYLES
+   ======================================== */
+
+/* ----------------------------------------
+   A. TITLE & DATE
+   ---------------------------------------- */
+.privacy-hero {
+  margin-top: calc(var(--grid-baseline) * 20);
+  margin-bottom: calc(var(--grid-baseline) * 24);
+  align-items: end;
+}
+
+.privacy-title { grid-column: 1 / 9; }
+
+.privacy-date {
+  grid-column: 9 / 13;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* ----------------------------------------
+   B. POLICY SECTIONS
+   ---------------------------------------- */
+.privacy-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--grid-baseline) * 12);
+  margin-bottom: calc(var(--grid-baseline) * 24);
+}
+
+.privacy-section { align-items: start; }
+
+.privacy-label {
+  grid-column: 5 / 9;
+  text-align: right;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.privacy-text { grid-column: 9 / 13; }
+
+.privacy-text code {
+  font-family: var(--font-mono);
+  font-size: var(--type-data-size);
+}
+
+.privacy-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: opacity 0.2s ease;
+}
+
+.privacy-text a:hover { opacity: 0.6; }
+
+/* ----------------------------------------
+   C. MOBILE OVERRIDES
+   ---------------------------------------- */
+@media (max-width: 768px) {
+  .privacy-hero {
+    margin-bottom: calc(var(--grid-baseline) * 16);
+    row-gap: calc(var(--grid-baseline) * 2);
+  }
+
+  .privacy-title,
+  .privacy-date { grid-column: 2 / 5; }
+
+  .privacy-section { row-gap: calc(var(--grid-baseline) * 2); }
+
+  /* Numero in Col 1, titolo e testo in Col 2-4 */
+  .privacy-label {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    text-align: left;
+  }
+
+  .privacy-number {
+    grid-column: 1 / 2;
+    text-align: right;
+  }
+
+  .privacy-name { grid-column: 2 / 5; }
+
+  .privacy-text { grid-column: 2 / 5; }
+}

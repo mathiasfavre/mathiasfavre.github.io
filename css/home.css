@@ -136,7 +136,6 @@
 
 .home-about-text {
   grid-column: 5 / 9;
-  text-align: justify; 
   margin: 0;
 }
 

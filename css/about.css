@@ -74,7 +74,6 @@
 
 .about-intro-text {
   grid-column: 5 / 9;
-  text-align: justify; 
   margin: 0;
 }
 
@@ -133,7 +132,6 @@
   grid-column: 9 / 13;
   display: flex;
   flex-direction: column;
-  text-align: justify;
 }
 
 .bio-text p { margin: 0 0 calc(var(--grid-baseline) * 4) 0; }

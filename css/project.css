@@ -2,10 +2,6 @@
    PROJECT PAGE SPECIFIC STYLES
    ======================================== */
 
-.page-project {
-  text-align: justify;
-}
-
 /* ----------------------------------------
    A. HERO IMAGE
    ---------------------------------------- */
@@ -19,13 +15,6 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: color-mix(in srgb, var(--color-text) 10%, transparent);
-  cursor: pointer;
-  transition: transform var(--motion-slow) var(--ease-interaction),
-              box-shadow var(--motion-slow) var(--ease-interaction);
-}
-
-.proj-hero:hover {
-  box-shadow: 0 0 calc(var(--grid-baseline) * 3) calc(var(--grid-baseline) * 2) color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .proj-hero img, .proj-hero video {

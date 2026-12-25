@@ -81,7 +81,6 @@
 
 .work-about-text {
   grid-column: 5 / 9;
-  text-align: justify; 
   margin: 0;
 }
 
@@ -143,10 +142,12 @@
   overflow: hidden;
   border-radius: calc(var(--grid-baseline) * 2); 
   
-  /* FIX SAFARI BUG: Maschera video nei bordi curvi */
+  /* FIX SAFARI BUG: Maschera video nei bordi curvi ma usando un clipping 2D nativo */
+  transform: translateZ(0); /* Qui serve solo sul contenitore per "impacchettarlo", ma lo togliamo dai figli */
+  mask-image: -webkit-radial-gradient(white, black);
   -webkit-mask-image: -webkit-radial-gradient(white, black);
-  -webkit-backface-visibility: hidden;
 }
+
 
 .project-cover img, .project-cover video {
   position: absolute;
@@ -170,13 +171,6 @@
 .project-card:hover .project-cover video {
   transform: scale(1.03);
   -webkit-transform: scale(1.03);
-}
-
-
-.project-card:hover .project-cover img, 
-.project-card:hover .project-cover video {
-  transform: translate3d(0, 0, 0) scale(1.03);
-  -webkit-transform: translate3d(0, 0, 0) scale(1.03);
 }
 
 .project-card:hover .project-cover {
